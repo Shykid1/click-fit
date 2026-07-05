@@ -30,10 +30,9 @@
       <div class="collapse navbar-collapse" id="nav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link active" href="#top">Home</a></li>
-          <!-- These pages don't exist yet — clicking them shows an error, as expected -->
-          <li class="nav-item"><a class="nav-link" href="classes.html">Classes</a></li>
-          <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
-          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#classes">Classes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#coaches">Coaches</a></li>
+          <li class="nav-item"><a class="nav-link" href="#schedule">Schedule</a></li>
           <li class="nav-item ms-lg-3"><a class="btn btn-flame" href="#join">Join now</a></li>
         </ul>
       </div>
@@ -58,7 +57,6 @@
         <a href="#classes" class="btn btn-ghost btn-lg">See the classes</a>
       </div>
 
-      <!-- Floating stat card that tilts to the cursor -->
       <div class="hero__card tilt-card" data-tilt>
         <span class="hero__card-num">6:00<span>am</span></span>
         <span class="hero__card-label">First class starts. Doors never close.</span>
@@ -94,40 +92,6 @@
         <div class="col-6 col-lg-3 reveal">
           <div class="stat-number" data-suffix="%" data-target="98">0</div>
           <div class="stat-label">Members stay active</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Connected gear (live data from the objects API) -->
-  <section id="gear" class="gear">
-    <div class="container">
-      <div class="row align-items-end mb-5">
-        <div class="col-lg-7 reveal">
-          <p class="eyebrow eyebrow--teal">Connected</p>
-          <h2 class="section-title">Sync with your gear</h2>
-          <p class="section-lead">
-            Click Fit pairs with the phones, watches and laptops our members already train with.
-            This list is pulled live the moment the page loads.
-          </p>
-        </div>
-        <div class="col-lg-5 text-lg-end reveal">
-          <span class="pill" id="gear-status">Fetching live data…</span>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-lg-8 reveal">
-          <div id="gear-carousel" class="owl-carousel gear-carousel"></div>
-        </div>
-        <div class="col-lg-4 reveal">
-          <div class="feed">
-            <div class="feed__bar">
-              <span class="feed__dot"></span><span class="feed__dot"></span><span class="feed__dot"></span>
-              <span class="feed__name">live-api-feed</span>
-            </div>
-            <pre id="api-feed" class="feed__body">Connecting to api.restful-api.dev…</pre>
-          </div>
         </div>
       </div>
     </div>
@@ -175,19 +139,126 @@
     </div>
   </section>
 
+  <!-- Coaches -->
+  <section id="coaches" class="coaches">
+    <div class="container">
+      <div class="reveal mb-5">
+        <p class="eyebrow eyebrow--teal">Your corner</p>
+        <h2 class="section-title">Meet the coaches</h2>
+        <p class="section-lead">The people who program your sessions, spot your lifts and remember your name.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-lg-3 reveal">
+          <article class="coach">
+            <div class="coach__photo"><img src="assets/coach-1.jpg" alt="Coach DeShawn Ellis" loading="lazy"></div>
+            <h3 class="coach__name">DeShawn Ellis</h3>
+            <p class="coach__role">Head Strength Coach</p>
+            <p class="coach__bio">Ex-national powerlifter. Twelve years coaching people to lift heavier than they thought they could.</p>
+            <a href="coach.html" class="coach__link">View profile →</a>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 reveal">
+          <article class="coach">
+            <div class="coach__photo"><img src="assets/coach-2.jpg" alt="Coach Nadia Rowe" loading="lazy"></div>
+            <h3 class="coach__name">Nadia Rowe</h3>
+            <p class="coach__role">Conditioning Lead</p>
+            <p class="coach__bio">Runs the HIIT floor. Believes the last round is where the session actually starts.</p>
+            <a href="coach.html" class="coach__link">View profile →</a>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 reveal">
+          <article class="coach">
+            <div class="coach__photo"><img src="assets/coach-3.jpg" alt="Coach Diego Santos" loading="lazy"></div>
+            <h3 class="coach__name">Diego Santos</h3>
+            <p class="coach__role">Olympic Lifting</p>
+            <p class="coach__bio">Snatch, clean and jerk, done right. Turns nervous beginners into confident lifters.</p>
+            <a href="coach.html" class="coach__link">View profile →</a>
+          </article>
+        </div>
+        <div class="col-6 col-lg-3 reveal">
+          <article class="coach">
+            <div class="coach__photo"><img src="assets/coach-4.jpg" alt="Coach Amara Bennett" loading="lazy"></div>
+            <h3 class="coach__name">Amara Bennett</h3>
+            <p class="coach__role">Mobility &amp; Recovery</p>
+            <p class="coach__bio">Keeps the whole gym moving well. Physio background, gentle voice, firm standards.</p>
+            <a href="coach.html" class="coach__link">View profile →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly schedule -->
+  <section id="schedule" class="schedule">
+    <div class="container">
+      <div class="reveal mb-5">
+        <p class="eyebrow">Weekly timetable</p>
+        <h2 class="section-title">This week at the box</h2>
+      </div>
+      <div class="reveal">
+        <div class="schedule__tabs" id="day-tabs">
+          <button class="day-tab is-active" data-day="mon">Mon</button>
+          <button class="day-tab" data-day="tue">Tue</button>
+          <button class="day-tab" data-day="wed">Wed</button>
+          <button class="day-tab" data-day="thu">Thu</button>
+          <button class="day-tab" data-day="fri">Fri</button>
+          <button class="day-tab" data-day="sat">Sat</button>
+          <button class="day-tab" data-day="sun">Sun</button>
+        </div>
+        <div class="schedule__panels" id="day-panels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live inventory feed (objects API) — full-width grid, no split -->
+  <section id="gear" class="gear">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-8 reveal">
+          <p class="eyebrow eyebrow--teal">Live inventory feed</p>
+          <h2 class="section-title">Sync with your gear</h2>
+          <p class="section-lead">The phones, watches and laptops our members train with — pulled live the moment the page loads.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end reveal">
+          <span class="pill" id="gear-status">Fetching live data…</span>
+        </div>
+      </div>
+
+      <div id="gear-grid" class="row g-3 reveal"></div>
+
+      <div class="feed reveal mt-4">
+        <div class="feed__bar">
+          <span class="feed__dot"></span><span class="feed__dot"></span><span class="feed__dot"></span>
+          <span class="feed__name">live-api-feed · api.restful-api.dev/objects</span>
+        </div>
+        <pre id="api-feed" class="feed__body">Connecting to api.restful-api.dev…</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <div class="reveal mb-5">
+        <p class="eyebrow">Real results</p>
+        <h2 class="section-title">What members say</h2>
+      </div>
+      <div class="reveal">
+        <div id="reviews-carousel" class="owl-carousel"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Upload -->
-  <section id="join" class="upload">
+  <section id="upload" class="upload">
     <div class="container">
       <div class="row justify-content-center text-center mb-5 reveal">
         <div class="col-lg-8">
           <p class="eyebrow">Your wall</p>
           <h2 class="section-title">Drop your progress shots</h2>
-          <p class="section-lead">
-            Drag a photo onto the mat below, or click to pick one. It uploads straight to the gym wall.
-          </p>
+          <p class="section-lead">Drag a photo onto the mat below, or click to pick one. It uploads straight to the gym wall.</p>
         </div>
       </div>
-
       <div class="row justify-content-center">
         <div class="col-lg-9">
           <div id="dropzone" class="dropzone reveal">
@@ -202,22 +273,59 @@
     </div>
   </section>
 
-  <!-- CTA + footer -->
+  <!-- Signup CTA + footer -->
   <footer class="site-footer">
-    <div class="footer__cta">
+    <div id="join" class="footer__cta">
       <div class="container reveal">
         <h2 class="footer__headline">Your first session is on us.</h2>
-        <a href="#join" class="btn btn-flame btn-lg">Claim your pass</a>
+        <p class="footer__sub">Drop your email and we'll hold a free pass in your name.</p>
+        <form id="join-form" class="join-form" novalidate>
+          <input type="email" id="join-email" class="join-form__input" placeholder="you@email.com" aria-label="Email address" required>
+          <button type="submit" class="btn btn-flame btn-lg">Claim your pass</button>
+        </form>
+        <p id="join-msg" class="join-form__msg" role="status"></p>
       </div>
     </div>
+
     <div class="container footer__meta">
-      <div class="footer__brand">CLICK<span>FIT</span></div>
-      <ul class="footer__links">
-        <li><a href="instagram.html">Instagram</a></li>
-        <li><a href="youtube.html">YouTube</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <p class="footer__note">© 2026 Click Fit. Built for the ones who show up.</p>
+      <div class="footer__grid">
+        <div class="footer__about">
+          <div class="footer__brand">CLICK<span>FIT</span></div>
+          <p>A strength and conditioning gym built for the ones who show up. 123 Foundry Lane, East Side.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Train</h4>
+          <ul>
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#coaches">Coaches</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Gym</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Hours</h4>
+          <ul>
+            <li>Open access · 24/7</li>
+            <li>Coached classes · 6am–9pm</li>
+            <li>Front desk · 8am–8pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <ul class="footer__social">
+          <li><a href="instagram.html">Instagram</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
+          <li><a href="tiktok.html">TikTok</a></li>
+        </ul>
+        <p class="footer__note">© 2026 Click Fit. Built for the ones who show up.</p>
+      </div>
     </div>
   </footer>
 
