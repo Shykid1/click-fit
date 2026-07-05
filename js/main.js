@@ -306,8 +306,22 @@ $(function () {
   function initUpload() {
     var $dz = $('#dropzone');
     if (!$dz.length) return;
+    var input = document.getElementById('file-input');
+    if (!input) return;
 
-    $dz.on('click', function () { $('#file-input').click(); });
+    function openPicker() {
+      // Native click is more reliable for opening the file dialog than jQuery-triggered clicks.
+      input.click();
+    }
+
+    $dz.on('click', function () { openPicker(); });
+    $dz.on('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPicker();
+      }
+    });
+
     $('#file-input').on('change', function () {
       if (this.files[0]) sendFile(this.files[0]);
       this.value = '';

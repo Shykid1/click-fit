@@ -472,6 +472,10 @@ img { max-width: 100%; display: block; }
   transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
 .dropzone:hover { border-color: rgba(255, 90, 31, .55); }
+.dropzone:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 4px;
+}
 .dropzone.dragover {
   border-color: var(--flame);
   border-style: solid;
@@ -480,6 +484,16 @@ img { max-width: 100%; display: block; }
 }
 .dropzone.uploading { opacity: .6; pointer-events: none; }
 .dropzone.error { border-color: var(--flame); animation: shake .4s; }
+.dropzone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
 @keyframes shake {
   25% { transform: translateX(-7px); }
   75% { transform: translateX(7px); }

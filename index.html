@@ -261,11 +261,11 @@
       </div>
       <div class="row justify-content-center">
         <div class="col-lg-9">
-          <div id="dropzone" class="dropzone reveal">
+          <div id="dropzone" class="dropzone reveal" role="button" tabindex="0" aria-label="Upload an image">
             <div class="dropzone__icon">＋</div>
             <p class="dropzone__title">Drag &amp; drop an image here</p>
             <p class="dropzone__hint">or click to browse — JPG or PNG, up to 8&nbsp;MB</p>
-            <input type="file" id="file-input" accept="image/*" hidden>
+            <input type="file" id="file-input" class="dropzone__input" accept="image/*" aria-hidden="true" tabindex="-1">
           </div>
           <div id="thumbs" class="row g-3 mt-4"></div>
         </div>
