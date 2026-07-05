@@ -184,8 +184,8 @@ img { max-width: 100%; display: block; }
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(14,15,18,.94) 0%, rgba(14,15,18,.62) 45%, rgba(14,15,18,.35) 100%),
-    linear-gradient(0deg, var(--ink) 2%, rgba(14,15,18,0) 40%);
+    linear-gradient(90deg, rgba(14,15,18,.96) 0%, rgba(14,15,18,.78) 42%, rgba(14,15,18,.5) 100%),
+    linear-gradient(0deg, var(--ink) 3%, rgba(14,15,18,.12) 48%);
 }
 .hero__inner {
   position: relative;
