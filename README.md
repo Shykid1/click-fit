@@ -19,16 +19,20 @@ server to install or configure.
 
 ## What's on the page
 
-- Animated hero, a scrolling marquee, count-up stats and scroll reveals.
+- Animated hero (typed headline, parallax), a scrolling marquee, count-up stats
+  and scroll reveals.
+- Classes, a **Meet the Coaches** grid, an interactive **weekly schedule** with
+  day tabs, a **testimonials** carousel and a **free-pass signup** form.
 - **Live data:** on load the page makes a jQuery AJAX call to
-  `https://api.restful-api.dev/objects`, renders the results as cards in a
-  carousel, and prints the raw response into the "live API feed" panel beside it.
+  `https://api.restful-api.dev/objects`, renders the results as a grid of gear
+  cards, and prints the raw response into the "live API feed" panel below it.
 - **Image upload:** drag a photo onto the drop area (or click to browse). It
   uploads to the Node backend and is saved into the `upload_images/` folder in
   the project root — no cloud storage. Uploaded images show up as thumbnails.
-- Only the home page is wired up. The other nav links (Classes, Trainers,
-  Pricing, socials) point at pages that don't exist, so they return an error on
-  purpose.
+- The top nav scrolls within the single page. Secondary links (the footer's
+  About/Careers/Contact, the socials, and "View profile") point at pages that
+  don't exist, so they land on a branded 404 — the "other links error" behaviour
+  the brief calls for, made intentional.
 
 ## Backend
 
