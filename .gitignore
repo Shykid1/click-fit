@@ -1,0 +1,14 @@
+node_modules/
+
+# Uploaded files are runtime data, keep the folder but not its contents
+upload_images/*
+!upload_images/.gitkeep
+
+# Generated SQLite database
+db/*.sqlite
+db/*.sqlite-journal
+
+# Editor / OS noise
+.DS_Store
+*.log
+npm-debug.log*
