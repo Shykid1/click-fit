@@ -52,6 +52,11 @@ app.get('/api/uploads', (req, res) => {
 // Let the browser preview whatever has been uploaded
 app.use('/upload_images', express.static(UPLOAD_DIR));
 
+// Only the main page exists — anything else returns the branded 404 page
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+});
+
 app.listen(PORT, () => {
   console.log(`Click Fit running at http://localhost:${PORT}`);
 });
