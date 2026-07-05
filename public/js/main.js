@@ -160,6 +160,64 @@ $(function () {
     });
   }
 
+  // ---- Image upload: drag & drop or click to browse ----
+  function refreshThumbs() {
+    $.getJSON('/api/uploads', function (res) {
+      var $t = $('#thumbs').empty();
+      (res.files || []).forEach(function (f) {
+        $t.append(
+          '<div class="col-6 col-md-3">' +
+            '<img class="thumb" src="/upload_images/' + f + '" alt="Member upload">' +
+          '</div>'
+        );
+      });
+    });
+  }
+
+  function sendFile(file) {
+    var $dz = $('#dropzone');
+    if (!file || !file.type.match(/^image\//)) {
+      $dz.addClass('error');
+      setTimeout(function () { $dz.removeClass('error'); }, 1200);
+      return;
+    }
+    var data = new FormData();
+    data.append('image', file);
+    $dz.addClass('uploading');
+    $.ajax({
+      url: '/upload', method: 'POST', data: data,
+      processData: false, contentType: false
+    }).done(function () {
+      refreshThumbs();
+    }).fail(function (xhr) {
+      alert((xhr.responseJSON && xhr.responseJSON.error) || 'Upload failed, please try again.');
+    }).always(function () {
+      $dz.removeClass('uploading');
+    });
+  }
+
+  function initUpload() {
+    var $dz = $('#dropzone');
+    if (!$dz.length) return;
+
+    $dz.on('click', function () { $('#file-input').click(); });
+    $('#file-input').on('change', function () {
+      if (this.files[0]) sendFile(this.files[0]);
+      this.value = ''; // allow re-selecting the same file
+    });
+
+    $dz.on('dragover', function (e) { e.preventDefault(); $dz.addClass('dragover'); });
+    $dz.on('dragleave', function () { $dz.removeClass('dragover'); });
+    $dz.on('drop', function (e) {
+      e.preventDefault();
+      $dz.removeClass('dragover');
+      var f = e.originalEvent.dataTransfer.files[0];
+      if (f) sendFile(f);
+    });
+
+    refreshThumbs();
+  }
+
   // ---- Smooth scroll for in-page anchors ----
   function initSmoothScroll() {
     $('a[href^="#"]').on('click', function (e) {
@@ -176,5 +234,6 @@ $(function () {
   initTilt();
   initParallax();
   initSmoothScroll();
+  initUpload();
   loadObjects();
 });
