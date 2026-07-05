@@ -485,14 +485,7 @@ img { max-width: 100%; display: block; }
 .dropzone.uploading { opacity: .6; pointer-events: none; }
 .dropzone.error { border-color: var(--flame); animation: shake .4s; }
 .dropzone__input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  border: 0;
-  padding: 0;
-  clip: rect(0 0 0 0);
-  overflow: hidden;
+  display: none;
 }
 @keyframes shake {
   25% { transform: translateX(-7px); }
