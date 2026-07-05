@@ -118,6 +118,32 @@ $(function () {
     });
   }
 
+  // ---- Scrollspy: highlight the nav link for the section you're viewing ----
+  function initScrollSpy() {
+    var $links = $('.site-nav .nav-link');
+    var targets = [];
+    $links.each(function () {
+      var href = $(this).attr('href');
+      if (href && href.charAt(0) === '#') {
+        var el = document.querySelector(href);
+        if (el) targets.push({ link: this, el: el });
+      }
+    });
+    if (!targets.length) return;
+
+    function spy() {
+      var pos = $(window).scrollTop() + 140;
+      var current = targets[0].link;
+      targets.forEach(function (t) {
+        if ($(t.el).offset().top <= pos) current = t.link;
+      });
+      $links.removeClass('active');
+      $(current).addClass('active');
+    }
+    $(window).on('scroll resize', spy);
+    spy();
+  }
+
   // ---- Pull live objects from the public REST API after load ----
   function loadObjects() {
     var $grid = $('#gear-grid');
@@ -305,6 +331,7 @@ $(function () {
   initTilt();
   initParallax();
   initSmoothScroll();
+  initScrollSpy();
   initSchedule();
   initReviews();
   initSignup();
