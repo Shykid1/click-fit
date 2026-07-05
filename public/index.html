@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Fit — Train like you mean it</title>
+  <meta name="description" content="Click Fit is a strength and conditioning gym built for people who show up. Classes, open gym, 24/7 access.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet">
+
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#top">CLICK<span>FIT</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="bars"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#top">Home</a></li>
+          <!-- These pages don't exist yet — clicking them shows an error, as expected -->
+          <li class="nav-item"><a class="nav-link" href="classes.html">Classes</a></li>
+          <li class="nav-item"><a class="nav-link" href="trainers.html">Trainers</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-flame" href="#join">Join now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="hero__bg" id="hero-bg"></div>
+    <div class="hero__scrim"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow reveal">Click Fit · Est. 2026</p>
+      <h1 class="hero__title">
+        <span class="reveal">Train like</span>
+        <span class="reveal">you <em>mean it.</em></span>
+      </h1>
+      <p class="hero__lead reveal">
+        Built for people who <span class="typed-text"></span>
+      </p>
+      <div class="hero__cta reveal">
+        <a href="#join" class="btn btn-flame btn-lg">Start training</a>
+        <a href="#classes" class="btn btn-ghost btn-lg">See the classes</a>
+      </div>
+
+      <!-- Floating stat card that tilts to the cursor -->
+      <div class="hero__card tilt-card" data-tilt>
+        <span class="hero__card-num">6:00<span>am</span></span>
+        <span class="hero__card-label">First class starts. Doors never close.</span>
+      </div>
+    </div>
+    <a href="#stats" class="hero__scroll" aria-label="Scroll down">Scroll</a>
+  </header>
+
+  <!-- Signature kinetic marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Strength <b>·</b> Cardio <b>·</b> Mobility <b>·</b> Power <b>·</b> Conditioning <b>·</b> Recovery <b>·</b> </span>
+      <span>Strength <b>·</b> Cardio <b>·</b> Mobility <b>·</b> Power <b>·</b> Conditioning <b>·</b> Recovery <b>·</b> </span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section id="stats" class="stats">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3 reveal">
+          <div class="stat-number" data-target="1200">0</div>
+          <div class="stat-label">Members training</div>
+        </div>
+        <div class="col-6 col-lg-3 reveal">
+          <div class="stat-number" data-target="45">0</div>
+          <div class="stat-label">Classes every week</div>
+        </div>
+        <div class="col-6 col-lg-3 reveal">
+          <div class="stat-number" data-suffix="/7" data-target="24">0</div>
+          <div class="stat-label">Hours open access</div>
+        </div>
+        <div class="col-6 col-lg-3 reveal">
+          <div class="stat-number" data-suffix="%" data-target="98">0</div>
+          <div class="stat-label">Members stay active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connected gear (live data from the objects API) -->
+  <section id="gear" class="gear">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-7 reveal">
+          <p class="eyebrow eyebrow--teal">Connected</p>
+          <h2 class="section-title">Sync with your gear</h2>
+          <p class="section-lead">
+            Click Fit pairs with the phones, watches and laptops our members already train with.
+            This list is pulled live the moment the page loads.
+          </p>
+        </div>
+        <div class="col-lg-5 text-lg-end reveal">
+          <span class="pill" id="gear-status">Fetching live data…</span>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8 reveal">
+          <div id="gear-carousel" class="owl-carousel gear-carousel"></div>
+        </div>
+        <div class="col-lg-4 reveal">
+          <div class="feed">
+            <div class="feed__bar">
+              <span class="feed__dot"></span><span class="feed__dot"></span><span class="feed__dot"></span>
+              <span class="feed__name">live-api-feed</span>
+            </div>
+            <pre id="api-feed" class="feed__body">Connecting to api.restful-api.dev…</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section id="classes" class="classes">
+    <div class="container">
+      <div class="reveal mb-5">
+        <p class="eyebrow">On the timetable</p>
+        <h2 class="section-title">Pick your fight</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <article class="class-card tilt-card" data-tilt>
+            <img src="assets/class-strength.jpg" alt="Row of kettlebells on a rack" loading="lazy">
+            <div class="class-card__body">
+              <span class="class-card__tag">Strength</span>
+              <h3>Iron Hour</h3>
+              <p>Barbells, kettlebells and a coach who counts every rep. Build real, usable power.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4 reveal">
+          <article class="class-card tilt-card" data-tilt>
+            <img src="assets/class-cardio.jpg" alt="Athlete mid push-up on a mat" loading="lazy">
+            <div class="class-card__body">
+              <span class="class-card__tag">Conditioning</span>
+              <h3>Redline HIIT</h3>
+              <p>Forty-five minutes at the edge. Intervals that leave nothing on the floor.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4 reveal">
+          <article class="class-card tilt-card" data-tilt>
+            <img src="assets/class-yoga.jpg" alt="Person balancing in a yoga pose" loading="lazy">
+            <div class="class-card__body">
+              <span class="class-card__tag">Recovery</span>
+              <h3>Reset Flow</h3>
+              <p>Mobility and breath work to keep you moving well long after the session ends.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload -->
+  <section id="join" class="upload">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5 reveal">
+        <div class="col-lg-8">
+          <p class="eyebrow">Your wall</p>
+          <h2 class="section-title">Drop your progress shots</h2>
+          <p class="section-lead">
+            Drag a photo onto the mat below, or click to pick one. It uploads straight to the gym wall.
+          </p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div id="dropzone" class="dropzone reveal">
+            <div class="dropzone__icon">＋</div>
+            <p class="dropzone__title">Drag &amp; drop an image here</p>
+            <p class="dropzone__hint">or click to browse — JPG or PNG, up to 8&nbsp;MB</p>
+            <input type="file" id="file-input" accept="image/*" hidden>
+          </div>
+          <div id="thumbs" class="row g-3 mt-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + footer -->
+  <footer class="site-footer">
+    <div class="footer__cta">
+      <div class="container reveal">
+        <h2 class="footer__headline">Your first session is on us.</h2>
+        <a href="#join" class="btn btn-flame btn-lg">Claim your pass</a>
+      </div>
+    </div>
+    <div class="container footer__meta">
+      <div class="footer__brand">CLICK<span>FIT</span></div>
+      <ul class="footer__links">
+        <li><a href="instagram.html">Instagram</a></li>
+        <li><a href="youtube.html">YouTube</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="footer__note">© 2026 Click Fit. Built for the ones who show up.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
