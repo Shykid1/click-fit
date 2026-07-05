@@ -111,6 +111,55 @@ $(function () {
     });
   }
 
+  // ---- Pull live objects from the public REST API after load ----
+  function loadObjects() {
+    var $car = $('#gear-carousel');
+    if (!$car.length) return;
+
+    $.ajax({
+      url: 'https://api.restful-api.dev/objects',
+      method: 'GET',
+      dataType: 'json'
+    }).done(function (items) {
+      $car.empty();
+
+      items.forEach(function (item) {
+        var details = '';
+        if (item.data) {
+          Object.keys(item.data).forEach(function (k) {
+            details += '<li><span>' + k + '</span><b>' + item.data[k] + '</b></li>';
+          });
+        }
+        $car.append(
+          '<div class="gear-card">' +
+            '<h4>' + item.name + '</h4>' +
+            '<ul>' + (details || '<li><span>spec</span><b>—</b></li>') + '</ul>' +
+          '</div>'
+        );
+      });
+
+      $car.owlCarousel({
+        loop: true,
+        margin: 20,
+        autoplay: true,
+        autoplayTimeout: 3500,
+        autoplayHoverPause: true,
+        nav: true,
+        navText: ['&#8592;', '&#8594;'],
+        responsive: { 0: { items: 1 }, 768: { items: 2 }, 1200: { items: 2 } }
+      });
+
+      $('#gear-status').text(items.length + ' devices connected').addClass('is-live');
+
+      // Also drop the raw information into the live feed area on the page
+      $('#api-feed').text(JSON.stringify(items, null, 2));
+    }).fail(function () {
+      $('#gear-status').text('Live data unavailable').removeClass('is-live').addClass('is-error');
+      $('#api-feed').text('Could not reach api.restful-api.dev right now. Please try again later.');
+      $car.html('<div class="gear-card"><h4>Feed offline</h4><ul><li><span>status</span><b>retry soon</b></li></ul></div>');
+    });
+  }
+
   // ---- Smooth scroll for in-page anchors ----
   function initSmoothScroll() {
     $('a[href^="#"]').on('click', function (e) {
@@ -127,4 +176,5 @@ $(function () {
   initTilt();
   initParallax();
   initSmoothScroll();
+  loadObjects();
 });
